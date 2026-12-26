@@ -1,0 +1,77 @@
+DIALRCON  Remote Console for The Major BBS v10         Install Guide  v0.9.2
+==========================================================================
+
+Log on from anywhere, see the BBS's own console live, and press its keys.
+
+WHAT YOU NEED
+The Major BBS v10 (default folder C:\BBSV10).  Nothing else is installed: no
+runtimes.  There is no activation code.  Setup adds one entry to Windows
+Settings > Apps, so you can uninstall it there.
+Better with: an SSH server on the BBS (DIALSSH or GALSSHD), so that nobody
+can listen in, and DIAL2FA 1.0.1 or later, which asks for a code.
+
+READ THIS FIRST
+Whoever works the console controls the whole BBS: accounts, passwords,
+shutdown.  It is switched off until you switch it on.  Give its key only to
+people you would let sit at the BBS computer.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALRCON-v0.9.2-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.
+4. Start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Upgrading?  Copy C:\BBSV10\DIALRCON.MSG to C:\BBSV10\DIALRCON\OLD.MSG
+   and delete C:\BBSV10\DIALRCON.MCV.
+3. Unzip DIALRCON-v0.9.2.zip into C:\BBSV10, keeping the folders.
+4. Upgrading and want to keep your CNF edits?  In C:\BBSV10 run:
+     DIALRCON\DIALMRG DIALRCON\OLD.MSG DIALRCON.MSG DIALRCON.MSG
+5. Start the BBS.
+
+ADD IT TO THE MENU TREE (required)
+In the Menu Tree editor add a module page for "DIALRCON Remote Console", for
+example in your Sysop menu, and give the page the key DIALRCON.  If the
+module is missing from the offline editor's pick list, add the page with Menu
+Magician while the BBS is running.
+
+CHECK IT LOADED
+Look in the Audit Trail for REMOTE CONSOLE LOADED.
+
+SWITCH IT ON
+1. Open the page as Sysop and press S.  Set "Switched on" to YES and SAVE.
+2. Press C.  F12 or Ctrl-] opens the menu, and Q there leaves the console.
+Users with the master key can use it at once.  Others need the key DIALRCON.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALRCON.DLL   the module
+    DIALRCON.MDF   module definition
+    DIALRCON.MSG   options and texts (the BBS builds DIALRCON.MCV from it)
+In C:\BBSV10\DIALRCON (everything else):
+    DIALRCON.TXT   this guide          DIALRCON.RLN  release notes
+    DIALMRG.EXE    keeps your CNF edits on an upgrade
+    DIALUNIN.EXE   uninstaller (installer version only)
+Created by the module:
+    DIALRCON.CFG   settings saved on the BBS
+    DIALRCON.LOG   who used the console, and when (never what was typed)
+
+TESTING
+Every build walks a simulated BBS through every screen and every reason to
+stay out, with fast and slow lines, line noise and dropped lines.  Pressing
+keys was tested on Windows Server 2022 and 2025.  It also ran on a real
+version 10 board under Wine (Linux), not yet on a BBS on a real Windows PC.
+Under Wine, arrow and function keys arrived only once another key followed;
+the Windows tests did not show that.
+
+SOURCES
+MBBS v10 Server Developer's Guide and module SDK; GSBL Windows Programmer's
+Guide; Microsoft console documentation; XTerm Control Sequences.
+
+CREDITS
+By Marc (Dialsoft) and Claude (Anthropic AI).
+After Remote Console 1.10 by Sirius Software, by Robert A. Rose (1992) and
+R. Struempf (1993).  None of its code is used.
